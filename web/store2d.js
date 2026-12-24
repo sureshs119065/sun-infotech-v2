@@ -1,6 +1,10 @@
+import './bubble.js';
 import { track, visit } from './track.js';
 import { getOffer, banner } from './offers.js';
 import { WHATSAPP_NUMBER } from './config.js';
+
+// Shown until a product has a picture.
+const blank = (p) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><rect width="200" height="160" fill="#eef1f8"/><text x="100" y="78" font-family="sans-serif" font-size="18" fill="#24478f" text-anchor="middle">${p.category}</text><text x="100" y="102" font-family="sans-serif" font-size="12" fill="#6b7590" text-anchor="middle">Photo coming soon</text></svg>`)}`;
 
 let P = [
   ['RGB Gaming PC', 89999], ['OptiPlex Tower', 45999], ['Mac mini M4', 59900], ['All-in-One 27', 109999], ['Wood Front Tower', 74999],
@@ -28,7 +32,7 @@ function show(...kids) {
 }
 const details = (p) => (track(p.name), show(
   el('div', { className: 'row' }, ...(p.more || []).map((src) => el('img', { src, alt: p.name, style: 'width:70px;height:70px;cursor:pointer', onclick: (e) => { e.target.closest('dialog').querySelector('img.main').src = src; } }))),
-  el('ul', {}, ...(p.specs || '').split('\n').filter(Boolean).map((line) => el('li', { textContent: line }))),el('img', { className: 'main', src: p.image, alt: p.name }), el('h2', { textContent: p.name }), el('p', { className: 'price', textContent: money(p.price) }), el('p', { textContent: p.category }), el('button', { className: 'buy', textContent: 'Add to cart', onclick: () => change(p.id, 1) })));
+  el('ul', {}, ...(p.specs || '').split('\n').filter(Boolean).map((line) => el('li', { textContent: line }))),el('img', { className: 'main', src: p.image || blank(p), alt: p.name }), el('h2', { textContent: p.name }), el('p', { className: 'price', textContent: money(p.price) }), el('p', { textContent: p.category }), el('button', { className: 'buy', textContent: 'Add to cart', onclick: () => change(p.id, 1) })));
 function showCart() {
   const items = Object.entries(cart).map(([id, n]) => ({ ...P.find((p) => String(p.id) === id), n })).filter((p) => p.name);
   const total = items.reduce((sum, p) => sum + p.price * p.n, 0);
@@ -46,7 +50,7 @@ function draw() {
   const list = P.filter((p) => (category === 'All' || p.category === category) && p.name.toLowerCase().includes(q));
   if (sort) list.sort((a, b) => (sort === 'low' ? a.price - b.price : b.price - a.price));
   $('#grid').replaceChildren(...list.map((p) => el('article', { className: 'card' },
-    el('img', { src: p.image, alt: p.name, onclick: () => details(p) }), el('span', { textContent: p.name }), el('span', { className: 'price', textContent: money(p.price) }),
+    el('img', { src: p.image || blank(p), alt: p.name, loading: 'lazy', onerror: (e) => { e.target.onerror = null; e.target.src = blank(p); }, onclick: () => details(p) }), el('small', { textContent: p.brand || p.category }), el('strong', { textContent: p.name }), el('span', { className: 'price', textContent: money(p.price) }),
     el('button', { className: 'buy', textContent: 'Add to cart', onclick: () => change(p.id, 1) }))));
   if (!list.length) $('#grid').textContent = 'No products found.';
   $('#cats').replaceChildren(...['All', 'Mobiles', 'Laptops', 'Desktops', 'Accessories'].map((c) => el('button', { textContent: c, className: c === category ? 'on' : '', onclick: () => { category = c; draw(); } })));
@@ -56,7 +60,7 @@ change(0, 0); draw();
 // Real products from the admin page replace the demo list.
 fetch('/api/products?limit=48').then((r) => r.json()).then((data) => {
   if (!data.items?.length) return;
-  P = data.items.map((p) => ({ id: p.id, name: p.name, price: p.price_inr, category: p.category[0].toUpperCase() + p.category.slice(1), image: p.image || '', specs: p.specs, more: JSON.parse(p.images || '[]') }));
+  P = data.items.map((p) => ({ id: p.id, name: p.name, price: p.price_inr, brand: p.brand, category: p.category[0].toUpperCase() + p.category.slice(1), image: p.image || '', specs: p.specs, more: JSON.parse(p.images || '[]') }));
   cart = {}; change(0, 0); draw();
 }).catch(() => {});
 visit();

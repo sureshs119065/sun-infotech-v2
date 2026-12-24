@@ -14,13 +14,25 @@ nav{display:flex;gap:8px;flex-wrap:wrap;padding:4px 14px}nav .on{background:#142
 .card img{height:170px;object-fit:contain;cursor:pointer}.price{font-size:20px;font-weight:700}
 dialog{border:0;border-radius:16px;width:min(92vw,520px);max-height:90vh}dialog img{width:100%;height:240px;object-fit:contain}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0}
+
+body{background:linear-gradient(#eef1f8,#f7f8fb)}header{background:linear-gradient(90deg,#0f1f45ee,#24478fee);box-shadow:0 10px 30px #0f1f4533}
+.hero{margin:12px 10px;padding:34px 28px;border-radius:22px;background:radial-gradient(circle at 85% 20%,#ffb00055,transparent 40%),linear-gradient(120deg,#101c3d,#2a4a9a);color:#fff}
+.hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,40px)}.hero p{margin:0;opacity:.85}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:0 10px 8px}.perks span{background:#fff;border:1px solid #e3e7f0;border-radius:999px;padding:8px 14px;font-size:14px}
+nav{justify-content:center}nav button{border-radius:999px}#grid{max-width:1300px;margin:auto;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{border:1px solid #e6e9f2;border-radius:18px;padding:14px;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1d2b4f22}
+.card img{width:100%;height:190px;background:#f6f7fa;border-radius:12px;padding:8px}.card small{color:#6b7590;text-transform:uppercase;letter-spacing:.06em}.buy{border-radius:999px;margin-top:auto}
+footer{text-align:center;padding:30px;color:#6b7590}
 </style>
 </head>
 <body>
 <header><a href="./">&larr; 3D store</a><strong>Sun-infotech</strong><input id="q" type="search" placeholder="Search products"><select id="sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select><button id="cartBtn">Cart (0)</button></header>
+<section class="hero"><h1>Mobiles, laptops and desktops</h1><p>Browse the Sun-infotech collection, or walk through our 3D store.</p></section>
+<div class="perks"><span>Mobile &amp; desktop service</span><span>Order on WhatsApp</span><span>Visit us in store</span></div>
 <nav id="cats"></nav>
 <p style="margin:4px 14px;font-size:13px">Prices are demo prices. Ask the shop to confirm before buying.</p>
 <main id="grid"></main>
+<footer>Sun-infotech</footer>
 <dialog id="box"></dialog>
 <script type="module" src="/store2d.js"></script>
 </body>

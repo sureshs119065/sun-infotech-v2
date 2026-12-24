@@ -1,3 +1,4 @@
+import './bubble.js';
 import { visit } from './track.js';
 visit();
 import './shop.js';
