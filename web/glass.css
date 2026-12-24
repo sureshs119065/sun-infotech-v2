@@ -1,0 +1,22 @@
+
+/* Floating glass navigation bar */
+#stops{position:fixed!important;left:50%!important;right:auto!important;bottom:14px!important;transform:translateX(-50%);width:max-content!important;max-width:94vw;display:flex!important;gap:4px;padding:8px!important;overflow-x:auto;border-radius:999px!important;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#stops button{flex:none!important;border:0!important;border-radius:999px!important;padding:10px 16px!important;background:transparent!important;color:#fff!important;text-shadow:0 1px 3px #000}
+#stops button:hover,#stops button[aria-current="true"],#stops button[aria-pressed="true"],#stops button.active,#stops button.on{background:rgba(255,255,255,.28)!important}
+#shop2d{position:fixed;right:14px;top:70px;z-index:20;padding:10px 18px;border-radius:999px;background:rgba(20,40,77,.7);backdrop-filter:blur(12px);border:1px solid #fff6;color:#fff;text-decoration:none;font-weight:600}
+
+/* French style catalogue */
+#panel{background:#f8f1e3!important;color:#1d2b4f!important;border:3px double #b8912f!important;font-family:Georgia,serif}
+#panel header{background:#1d2b4f;color:#f3dca0;border-bottom:4px solid #b8912f;padding:12px 16px}
+#panel h2{font-style:italic;color:#f3dca0}
+#panel p,#panel span,#panel strong{color:#1d2b4f}
+#panel button,#panel input{font-family:Georgia,serif;background:#fffaf0!important;color:#1d2b4f!important;border:1px solid #b8912f!important;border-radius:20px!important}
+#panel button[aria-pressed="true"]{background:#1d2b4f!important;color:#f3dca0!important}
+#panel .list button{display:flex;gap:12px;align-items:center;width:100%;border-radius:14px!important;margin:5px 0;padding:8px 12px}
+#panel .list button::before{content:'\269C';color:#b8912f}
+#panel .list strong{margin-left:auto}
+#panel img{max-width:100%;background:#fff;border:6px double #b8912f;border-radius:50% 50% 8px 8px/20% 20% 8px 8px;padding:16px}
+
+#panel select,#panel textarea,#panel input{background:#fff!important;color:#1d2b4f!important;border:1px solid #b8912f!important;border-radius:14px!important;width:100%;box-sizing:border-box;padding:10px 14px;color-scheme:light}
+#panel label{color:#1d2b4f;display:block;margin:10px 16px}
+#panel input[type=checkbox]{width:auto}

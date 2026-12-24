@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sun-infotech 3D store</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop.css">
+<link rel="stylesheet" href="/glass.css">
+</head>
+<body>
+  <canvas id="view" aria-label="3D view of the Sun-infotech store"></canvas>
+  <div id="loader">
+    <p class="brand">Sun-infotech</p>
+    <progress id="bar" max="1" value="0" aria-label="Loading the store"></progress>
+    <p id="status" role="status">Opening the store</p>
+  </div>
+  <p id="hint">Scroll to walk. Drag to look around. Tap a display to choose it.</p>
+  <nav id="stops" aria-label="Store areas"></nav>
+  <div id="track"></div>
+  <script type="module" src="/main.js"></script>
+<a id="shop2d" href="./shop.html">Shop online</a>
+</body>
+</html>

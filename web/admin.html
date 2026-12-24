@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sun-infotech owner page</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #b45309; }
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: auto; padding: 1rem; }
+    [hidden] { display: none !important; }
+    label { display: block; margin: .6rem 0; }
+    input, select, textarea, button { font: inherit; padding: .55rem; box-sizing: border-box; }
+    input:not([type=checkbox]), select, textarea { display: block; width: 100%; }
+    button { min-height: 44px; cursor: pointer; }
+    li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid #8886; }
+    li span { flex: 1; }
+    ul { padding: 0; }
+    #message { color: var(--accent); position: sticky; top: 0; background: Canvas; }
+  </style>
+</head>
+<body>
+  <h1>Sun-infotech products</h1>
+  <p id="message" role="status"></p>
+
+  <form id="login" hidden>
+    <label>Email <input name="username" type="email" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Log in</button>
+  </form>
+
+  <main id="app" hidden>
+    <button id="add" type="button">Add product</button>
+    <button id="logout" type="button">Log out</button>
+    <form id="editor" hidden>
+      <h2 id="heading"></h2>
+      <label>Name <input name="name" maxlength="80" required></label>
+      <label>Brand <input name="brand" maxlength="40" required></label>
+      <label>Category <select name="category">
+        <option value="mobiles">Mobiles</option><option value="desktops">Desktops</option><option value="accessories">Accessories</option>
+      </select></label>
+      <label>Price in rupees <input name="price_inr" type="number" min="1" max="10000000" step="1" required></label>
+      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <label><input name="available" type="checkbox"> Available</label>
+      <label><input name="hidden" type="checkbox"> Hide from the shop</label>
+      <label>Picture (JPG, PNG or WebP, up to 2 MB) <input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <button>Save product</button>
+      <button id="cancel" type="button">Cancel</button>
+    </form>
+    <ul id="list"></ul>
+    <form id="offer">
+      <h2>Festival offer banner</h2>
+      <label><input name="active" type="checkbox"> Show the banner</label>
+      <label>Title <input name="title" maxlength="60" placeholder="Pongal Festival Sale"></label>
+      <label>Message <input name="message" maxlength="140" placeholder="Up to 10% off on laptops"></label>
+      <label>Last day <input name="ends" type="date"></label>
+      <button>Save offer</button> <span id="offer-note" role="status"></span>
+    </form>
+  </main>
+  <script type="module" src="/admin.js"></script>
+  <script type="module" src="/admin-offers.js"></script>
+</body>
+</html>
