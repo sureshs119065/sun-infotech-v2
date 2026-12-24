@@ -1,3 +1,4 @@
+import { track } from './track.js';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { WHATSAPP_NUMBER } from './config.js';
@@ -65,7 +66,7 @@ export function addCard({ scene, camera, canvas }) {
     }));
     const a = $('a'); a.hidden = WHATSAPP_NUMBER.includes('X');
     a.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`I am interested in the ${name}`)}`;
-    d.showModal(); document.documentElement.classList.add('locked');
+    track(name); d.showModal(); document.documentElement.classList.add('locked');
     renderer.setAnimationLoop((t) => { if (head) head.rotation.set(rest.x + Math.sin(t / 300) * 0.04, rest.y + Math.sin(t / 900) * 0.2, rest.z); renderer.render(stage, eye); });
   }
 

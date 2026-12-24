@@ -30,3 +30,12 @@ ALTER TABLE admins ENABLE ROW LEVEL SECURITY;
 ALTER TABLE sessions ENABLE ROW LEVEL SECURITY;
 
 CREATE TABLE IF NOT EXISTS offers (id INTEGER PRIMARY KEY, data TEXT NOT NULL);
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS specs TEXT NOT NULL DEFAULT '';
+ALTER TABLE products ADD COLUMN IF NOT EXISTS images TEXT NOT NULL DEFAULT '[]';
+ALTER TABLE products DROP CONSTRAINT IF EXISTS products_category_check;
+ALTER TABLE products ADD CONSTRAINT products_category_check CHECK (category IN ('mobiles','laptops','desktops','accessories'));
+-- Daily counters. An empty name means a visit to the site.
+CREATE TABLE IF NOT EXISTS views (day DATE NOT NULL, name TEXT NOT NULL, total INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, name));
+ALTER TABLE views ENABLE ROW LEVEL SECURITY;
+ALTER TABLE offers ENABLE ROW LEVEL SECURITY;

@@ -1,63 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Sun-infotech owner page</title>
-  <style>
-    :root { color-scheme: light dark; --accent: #b45309; }
-    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: auto; padding: 1rem; }
-    [hidden] { display: none !important; }
-    label { display: block; margin: .6rem 0; }
-    input, select, textarea, button { font: inherit; padding: .55rem; box-sizing: border-box; }
-    input:not([type=checkbox]), select, textarea { display: block; width: 100%; }
-    button { min-height: 44px; cursor: pointer; }
-    li { display: flex; gap: .5rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid #8886; }
-    li span { flex: 1; }
-    ul { padding: 0; }
-    #message { color: var(--accent); position: sticky; top: 0; background: Canvas; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Sun-infotech admin</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#f4f6fb;color:#16213a}
+button{font:inherit;cursor:pointer;border:1px solid #d5dbe8;background:#fff;border-radius:8px;padding:8px 14px}.primary{background:#2450d6;border-color:#2450d6;color:#fff}.danger{color:#b42318}
+input,select,textarea{font:inherit;width:100%;padding:10px;border:1px solid #cfd6e4;border-radius:8px;background:#fff}label{display:block;margin:10px 0;font-weight:600}input[type=checkbox]{width:auto}
+#login{max-width:360px;margin:12vh auto;background:#fff;padding:28px;border-radius:16px;box-shadow:0 10px 40px #0001}
+#message{position:fixed;right:16px;bottom:16px;background:#16213a;color:#fff;padding:10px 16px;border-radius:8px;z-index:9}#message:empty{display:none}
+#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}aside{background:#101a33;padding:20px;display:flex;flex-direction:column;gap:6px}aside h1{color:#fff;font-size:18px}
+aside button{background:transparent;border:0;color:#c5cde0;text-align:left}aside button.on{background:#2450d6;color:#fff}
+section{padding:24px;min-width:0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 1px 4px #0001;margin-bottom:14px}.card b{display:block;font-size:28px}
+#chart{display:flex;align-items:flex-end;gap:6px;height:180px}#chart div{flex:1;background:#2450d6;border-radius:6px 6px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{padding:10px;border-bottom:1px solid #e8ecf4;text-align:left}.scroll{overflow-x:auto}td img{width:48px;height:48px;object-fit:contain}
+dialog{border:0;border-radius:16px;width:min(94vw,640px);max-height:92vh;padding:24px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#photos{display:flex;gap:8px;flex-wrap:wrap}#photos figure{margin:0;text-align:center}#photos img{width:90px;height:90px;object-fit:contain;border:1px solid #d5dbe8;border-radius:8px;display:block}
+@media(max-width:700px){#app{grid-template-columns:1fr}aside{flex-direction:row;flex-wrap:wrap}.two{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <h1>Sun-infotech products</h1>
-  <p id="message" role="status"></p>
-
-  <form id="login" hidden>
-    <label>Email <input name="username" type="email" autocomplete="username" required></label>
-    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-    <button>Log in</button>
-  </form>
-
-  <main id="app" hidden>
-    <button id="add" type="button">Add product</button>
-    <button id="logout" type="button">Log out</button>
-    <form id="editor" hidden>
-      <h2 id="heading"></h2>
-      <label>Name <input name="name" maxlength="80" required></label>
-      <label>Brand <input name="brand" maxlength="40" required></label>
-      <label>Category <select name="category">
-        <option value="mobiles">Mobiles</option><option value="desktops">Desktops</option><option value="accessories">Accessories</option>
-      </select></label>
-      <label>Price in rupees <input name="price_inr" type="number" min="1" max="10000000" step="1" required></label>
-      <label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label>
-      <label><input name="available" type="checkbox"> Available</label>
-      <label><input name="hidden" type="checkbox"> Hide from the shop</label>
-      <label>Picture (JPG, PNG or WebP, up to 2 MB) <input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <button>Save product</button>
-      <button id="cancel" type="button">Cancel</button>
-    </form>
-    <ul id="list"></ul>
-    <form id="offer">
-      <h2>Festival offer banner</h2>
-      <label><input name="active" type="checkbox"> Show the banner</label>
-      <label>Title <input name="title" maxlength="60" placeholder="Pongal Festival Sale"></label>
-      <label>Message <input name="message" maxlength="140" placeholder="Up to 10% off on laptops"></label>
-      <label>Last day <input name="ends" type="date"></label>
-      <button>Save offer</button> <span id="offer-note" role="status"></span>
-    </form>
-  </main>
-  <script type="module" src="/admin.js"></script>
-  <script type="module" src="/admin-offers.js"></script>
+<p id="message" role="status"></p>
+<form id="login" hidden><h2>Sun-infotech admin</h2><label>Email <input name="username" type="email" autocomplete="username" required></label><label>Password <input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Log in</button></form>
+<main id="app" hidden>
+<aside><h1>Sun-infotech</h1><button data-tab="dash" class="on">Dashboard</button><button data-tab="items">Products</button><button data-tab="deals">Offers</button><button id="logout">Log out</button></aside>
+<div>
+<section id="dash"><h2>Dashboard</h2><div class="kpis" id="kpis"></div><div class="card"><h3>Site visits, last 14 days</h3><div id="chart"></div></div><div class="card"><h3>Most viewed products</h3><ol id="top"></ol></div></section>
+<section id="items" hidden><h2>Products</h2><p><button id="add" class="primary">Add product</button></p><input id="find" type="search" placeholder="Search name, brand or category"><div class="scroll"><table><thead><tr><th>Photo</th><th>Product</th><th>Category</th><th>Price</th><th>Views</th><th>Status</th><th></th></tr></thead><tbody id="list"></tbody></table></div></section>
+<section id="deals" hidden><form id="offer" class="card"><h2>Festival offer banner</h2><label><input name="active" type="checkbox"> Show the banner</label><label>Title <input name="title" maxlength="60"></label><label>Message <input name="message" maxlength="140"></label><label>Last day <input name="ends" type="date"></label><button class="primary">Save offer</button> <span id="offer-note" role="status"></span></form></section>
+</div>
+</main>
+<dialog id="box"><form id="editor"><h2 id="heading"></h2><div class="two"><label>Name <input name="name" maxlength="80" required></label><label>Brand <input name="brand" maxlength="40" required></label><label>Category <select name="category"><option value="mobiles">Mobiles</option><option value="laptops">Laptops</option><option value="desktops">Desktops</option><option value="accessories">Accessories</option></select></label><label>Price in rupees <input name="price_inr" type="number" min="1" max="10000000" required></label></div>
+<label>Description <textarea name="description" rows="3" maxlength="1000"></textarea></label><label>Specifications, one per line <textarea name="specs" rows="5" maxlength="2000" placeholder="RAM: 16 GB&#10;Storage: 512 GB SSD"></textarea></label>
+<label><input name="available" type="checkbox"> In stock</label><label><input name="hidden" type="checkbox"> Hide from the shop</label>
+<label>Pictures, up to 6 (2 MB each) <input name="files" type="file" multiple accept="image/jpeg,image/png,image/webp"></label><div id="photos"></div>
+<p><button class="primary">Save product</button> <button id="cancel" type="button">Close</button> <span id="editor-note" role="status"></span></p></form></dialog>
+<script type="module" src="/admin.js"></script>
+<script type="module" src="/admin-offers.js"></script>
 </body>
 </html>

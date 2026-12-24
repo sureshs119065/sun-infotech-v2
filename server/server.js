@@ -5,6 +5,7 @@ import compression from 'compression';
 import { rateLimit } from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { products } from './routes/products.js';
+import { track } from './routes/track.js';
 import { admin } from './routes/admin.js';
 import { offers, adminOffers } from './routes/offers.js';
 
@@ -25,6 +26,7 @@ app.use(compression());
 app.use('/api', rateLimit({ windowMs: 60_000, limit: 300, standardHeaders: 'draft-8', legacyHeaders: false }));
 app.use(express.json({ limit: '50kb' }));
 app.use('/api/products', products);
+app.use('/api/track', track);
 app.use('/api/offers', offers);
 app.use('/api/admin/offers', adminOffers);
 app.use('/api/admin', admin);

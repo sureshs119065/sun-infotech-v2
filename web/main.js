@@ -1,3 +1,5 @@
+import { visit } from './track.js';
+visit();
 import './shop.js';
 
 const $ = (id) => document.getElementById(id);

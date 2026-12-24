@@ -2,10 +2,10 @@ import { Router } from 'express';
 import { query } from '../db.js';
 
 export const products = Router();
-const CATEGORIES = ['mobiles', 'desktops', 'accessories'];
-const CLICKS = { HS_phones: 'mobiles', HS_tablets: 'mobiles', HS_desktops: 'desktops', HS_laptops: 'desktops', HS_audio: 'accessories', HS_keyboards: 'accessories' };
+const CATEGORIES = ['mobiles', 'laptops', 'desktops', 'accessories'];
+const CLICKS = { HS_phones: 'mobiles', HS_tablets: 'mobiles', HS_desktops: 'desktops', HS_laptops: 'laptops', HS_audio: 'accessories', HS_keyboards: 'accessories' };
 const SORTS = { name: 'name', price_asc: 'price_inr', price_desc: 'price_inr DESC' };
-const COLUMNS = 'id, slug, name, brand, category, description, price_inr, available, image';
+const COLUMNS = 'id, slug, name, brand, category, description, price_inr, available, image, specs, images';
 const whole = (v) => (/^\d{1,9}$/.test(v ?? '') ? Number(v) : null);
 
 // GET /api/products?category=&q=&minPrice=&maxPrice=&sort=&page=&limit=

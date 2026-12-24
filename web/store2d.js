@@ -1,7 +1,8 @@
+import { track, visit } from './track.js';
 import { getOffer, banner } from './offers.js';
 import { WHATSAPP_NUMBER } from './config.js';
 
-const P = [
+let P = [
   ['RGB Gaming PC', 89999], ['OptiPlex Tower', 45999], ['Mac mini M4', 59900], ['All-in-One 27', 109999], ['Wood Front Tower', 74999],
   ['Silver Ultrabook', 54999], ['ROG Strix', 134999], ['2-in-1 Laptop', 67999], ['ThinkPad', 72999], ['Zenbook Duo', 149999],
   ['iPhone 16 Pro', 119900], ['Galaxy Z Fold', 154999], ['Galaxy Z Flip', 99999], ['Rugged Phone', 24999], ['Galaxy S24 Ultra', 109999],
@@ -25,9 +26,11 @@ function show(...kids) {
   box.replaceChildren(...kids, el('button', { textContent: 'Close', onclick: () => box.close() }));
   if (!box.open) box.showModal();
 }
-const details = (p) => show(el('img', { src: p.image, alt: p.name }), el('h2', { textContent: p.name }), el('p', { className: 'price', textContent: money(p.price) }), el('p', { textContent: p.category }), el('button', { className: 'buy', textContent: 'Add to cart', onclick: () => change(p.id, 1) }));
+const details = (p) => (track(p.name), show(
+  el('div', { className: 'row' }, ...(p.more || []).map((src) => el('img', { src, alt: p.name, style: 'width:70px;height:70px;cursor:pointer', onclick: (e) => { e.target.closest('dialog').querySelector('img.main').src = src; } }))),
+  el('ul', {}, ...(p.specs || '').split('\n').filter(Boolean).map((line) => el('li', { textContent: line }))),el('img', { className: 'main', src: p.image, alt: p.name }), el('h2', { textContent: p.name }), el('p', { className: 'price', textContent: money(p.price) }), el('p', { textContent: p.category }), el('button', { className: 'buy', textContent: 'Add to cart', onclick: () => change(p.id, 1) })));
 function showCart() {
-  const items = Object.entries(cart).map(([id, n]) => ({ ...P[id], n }));
+  const items = Object.entries(cart).map(([id, n]) => ({ ...P.find((p) => String(p.id) === id), n })).filter((p) => p.name);
   const total = items.reduce((sum, p) => sum + p.price * p.n, 0);
   const rows = items.map((p) => el('div', { className: 'row' }, el('span', { textContent: p.name }),
     el('span', {}, el('button', { textContent: '-', onclick: () => { change(p.id, -1); showCart(); } }), ` ${p.n} `, el('button', { textContent: '+', onclick: () => { change(p.id, 1); showCart(); } })),
@@ -50,4 +53,11 @@ function draw() {
 }
 $('#q').oninput = draw; $('#sort').onchange = draw; $('#cartBtn').onclick = showCart;
 change(0, 0); draw();
+// Real products from the admin page replace the demo list.
+fetch('/api/products?limit=48').then((r) => r.json()).then((data) => {
+  if (!data.items?.length) return;
+  P = data.items.map((p) => ({ id: p.id, name: p.name, price: p.price_inr, category: p.category[0].toUpperCase() + p.category.slice(1), image: p.image || '', specs: p.specs, more: JSON.parse(p.images || '[]') }));
+  cart = {}; change(0, 0); draw();
+}).catch(() => {});
+visit();
 getOffer().then((offer) => offer && document.querySelector('header').after(banner(offer, false)));
