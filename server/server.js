@@ -36,6 +36,7 @@ app.use((err, req, res, next) => {
 
 // Serves the built website, so one HTTPS service runs everything.
 app.use(express.static(fileURLToPath(new URL('../web/dist', import.meta.url)), {
+  extensions: ['html'], // /admin and /shop work without .html
   setHeaders: (res, path) => res.set('Cache-Control',
     /[\\/]assets[\\/]/.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache'),
 }));
